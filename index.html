@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="YnX_Key" />
+  <title>YnX_Key — EXE &amp; PWA</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='26' fill='%230f172a'/%3E%3Crect x='8' y='8' width='112' height='112' rx='20' fill='none' stroke='%232563eb' stroke-width='4'/%3E%3Ctext x='64' y='74' text-anchor='middle' fill='%2338bdf8' font-family='Consolas,monospace' font-size='40' font-weight='700'%3EYNX%3C/text%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='26' fill='%230f172a'/%3E%3Crect x='8' y='8' width='112' height='112' rx='20' fill='none' stroke='%232563eb' stroke-width='4'/%3E%3Ctext x='64' y='74' text-anchor='middle' fill='%2338bdf8' font-family='Consolas,monospace' font-size='40' font-weight='700'%3EYNX%3C/text%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --input: #0f172a;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --ok: #16a34a;
+      --ok-hover: #15803d;
+      --key-bg: #020617;
+      --key-fg: #38bdf8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 16px;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+    .wrap {
+      max-width: 480px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+    }
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 4px;
+    }
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: #020617;
+      border: 1.5px solid #2563eb;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: Consolas, ui-monospace, monospace;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #38bdf8;
+      letter-spacing: 0.5px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 1.2rem;
+      letter-spacing: 0.3px;
+    }
+    .sub {
+      margin: 0 0 16px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      text-align: center;
+    }
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .tab-btn {
+      padding: 10px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--input);
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+    label {
+      display: block;
+      margin-top: 11px;
+      margin-bottom: 5px;
+      font-size: 0.85rem;
+      color: #cbd5e1;
+      font-weight: 600;
+    }
+    input {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--input);
+      color: var(--text);
+      font-family: Consolas, ui-monospace, monospace;
+      font-size: 0.95rem;
+    }
+    .hint {
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+    .gen-btn {
+      width: 100%;
+      margin-top: 16px;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .gen-btn:hover { background: var(--accent-hover); }
+    .result-box {
+      margin-top: 16px;
+      padding: 14px;
+      border-radius: 10px;
+      background: var(--key-bg);
+      border: 1px dashed #38bdf8;
+      text-align: center;
+      font-family: Consolas, ui-monospace, monospace;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--key-fg);
+      word-break: break-all;
+      user-select: all;
+    }
+    .copy-btn {
+      width: 100%;
+      margin-top: 10px;
+      padding: 10px;
+      border: none;
+      border-radius: 9px;
+      background: var(--ok);
+      color: #ffffff;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .copy-btn:hover { background: var(--ok-hover); }
+    .status {
+      margin-top: 10px;
+      min-height: 18px;
+      font-size: 0.82rem;
+      text-align: center;
+      color: #4ade80;
+    }
+    .warn { color: #f87171; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="brand-row">
+      <span class="brand-icon" aria-hidden="true">YNX</span>
+      <h1>YnX_Key</h1>
+    </div>
+    <p class="sub">Generator Lisensi EXE &amp; PWA</p>
+
+    <div class="tabs">
+      <button type="button" id="tab-exe" class="tab-btn active" onclick="setMode('EXE')">EXE (ACT-...)</button>
+      <button type="button" id="tab-pwa" class="tab-btn" onclick="setMode('PWA')">PWA (YNX-...)</button>
+    </div>
+
+    <label id="lbl-id" for="device-id">ID Perangkat / HWID Pembeli</label>
+    <input id="device-id" type="text" placeholder="Tempel HWID dari pembeli" autocomplete="off" />
+
+    <label id="lbl-salt" for="salt-key">SECRET_SALT (EXE)</label>
+    <input id="salt-key" type="text" value="YONOX_CPNS_2026_SUPER_SECRET_KEY_#991" autocomplete="off" />
+    <div id="salt-hint" class="hint">Sesuai SECRET_SALT di keygen_admin.py</div>
+
+    <button type="button" class="gen-btn" onclick="generateKey()">Generate &amp; Salin Kode Aktivasi</button>
+
+    <div id="output-key" class="result-box">ACT-XXXX-XXXX-XXXX</div>
+    <button type="button" class="copy-btn" onclick="copyResult()">Salin Kode ke Clipboard</button>
+    <div id="status-msg" class="status"></div>
+  </div>
+
+  <script>
+    const EXE_DEFAULT_SALT = "YONOX_CPNS_2026_SUPER_SECRET_KEY_#991";
+    const PWA_DEFAULT_SALT = "YONOX_2026_RAHASIA_GANTI_SENDIRI";
+
+    let currentMode = "EXE";
+    let savedExeSalt = EXE_DEFAULT_SALT;
+    let savedPwaSalt = PWA_DEFAULT_SALT;
+
+    function setMode(mode) {
+      const saltInput = document.getElementById("salt-key");
+      if (currentMode === "EXE") savedExeSalt = saltInput.value;
+      else savedPwaSalt = saltInput.value;
+
+      currentMode = mode;
+      document.getElementById("tab-exe").classList.toggle("active", mode === "EXE");
+      document.getElementById("tab-pwa").classList.toggle("active", mode === "PWA");
+
+      if (mode === "EXE") {
+        document.getElementById("lbl-id").textContent = "ID Perangkat / HWID Pembeli";
+        document.getElementById("device-id").placeholder = "Tempel HWID dari pembeli";
+        document.getElementById("lbl-salt").textContent = "SECRET_SALT (EXE)";
+        document.getElementById("salt-hint").textContent = "Sesuai SECRET_SALT di keygen_admin.py";
+        saltInput.value = savedExeSalt;
+        document.getElementById("output-key").textContent = "ACT-XXXX-XXXX-XXXX";
+      } else {
+        document.getElementById("lbl-id").textContent = "ID Perangkat PWA Pembeli (YNX-XXXX-XXXX)";
+        document.getElementById("device-id").placeholder = "Contoh: YNX-A1B2-C3D4";
+        document.getElementById("lbl-salt").textContent = "SECRET_SALT (PWA)";
+        document.getElementById("salt-hint").textContent = "Samakan dengan SECRET_SALT di pasang_gembok_pwa.py";
+        saltInput.value = savedPwaSalt;
+        document.getElementById("output-key").textContent = "YNX-XXXX-XXXX";
+      }
+      document.getElementById("status-msg").textContent = "";
+    }
+
+    async function sha256UpperHex(text) {
+      const enc = new TextEncoder().encode(text);
+      const buf = await crypto.subtle.digest("SHA-256", enc);
+      return Array.from(new Uint8Array(buf))
+        .map((b) => b.toString(16).padStart(2, "0"))
+        .join("")
+        .toUpperCase();
+    }
+
+    function computePwaExpectedKey(deviceId, secretSalt) {
+      const msg = deviceId.trim().toUpperCase() + "|" + secretSalt;
+      let h1 = 0x811c9dc5;
+      let h2 = 0x01000193;
+      for (let i = 0; i < msg.length; i++) {
+        const ch = msg.charCodeAt(i);
+        h1 ^= ch;
+        h1 = Math.imul(h1, 0x01000193);
+        h2 ^= (ch + i * 31);
+        h2 = Math.imul(h2, 0x85ebca6b);
+      }
+      const part1 = (h1 >>> 0).toString(16).toUpperCase().padStart(8, "0").slice(0, 4);
+      const part2 = (h2 >>> 0).toString(16).toUpperCase().padStart(8, "0").slice(0, 4);
+      return "YNX-" + part1 + "-" + part2;
+    }
+
+    async function generateKey() {
+      const statusEl = document.getElementById("status-msg");
+      const outEl = document.getElementById("output-key");
+      const rawId = document.getElementById("device-id").value.trim().toUpperCase();
+      const salt = document.getElementById("salt-key").value;
+
+      statusEl.classList.remove("warn");
+
+      if (!rawId) {
+        statusEl.classList.add("warn");
+        statusEl.textContent = "Masukkan ID Perangkat terlebih dahulu!";
+        return;
+      }
+      if (!salt) {
+        statusEl.classList.add("warn");
+        statusEl.textContent = "SECRET_SALT tidak boleh kosong!";
+        return;
+      }
+
+      let finalKey = "";
+      if (currentMode === "EXE") {
+        const kombinasi = `${rawId}:${salt}`;
+        const hex = await sha256UpperHex(kombinasi);
+        finalKey = `ACT-${hex.slice(0, 4)}-${hex.slice(4, 8)}-${hex.slice(8, 12)}`;
+      } else {
+        finalKey = computePwaExpectedKey(rawId, salt);
+      }
+
+      outEl.textContent = finalKey;
+      await copyToClipboard(finalKey, true);
+    }
+
+    async function copyToClipboard(text, isAfterGenerate) {
+      const statusEl = document.getElementById("status-msg");
+      if (!text || text.includes("XXXX")) return;
+      try {
+        await navigator.clipboard.writeText(text);
+        statusEl.classList.remove("warn");
+        statusEl.textContent = isAfterGenerate
+          ? "Kode dibuat & otomatis tersalin ke clipboard!"
+          : "Kode berhasil disalin ke clipboard!";
+      } catch (_) {
+        statusEl.classList.remove("warn");
+        statusEl.textContent = isAfterGenerate
+          ? "Kode dibuat! Tekan & tahan kotak kode untuk menyalin."
+          : "Tekan & tahan kotak kode untuk menyalin.";
+      }
+    }
+
+    function copyResult() {
+      const text = document.getElementById("output-key").textContent.trim();
+      copyToClipboard(text, false);
+    }
+  </script>
+</body>
+</html>

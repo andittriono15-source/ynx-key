@@ -1,0 +1,8 @@
+{
+  "name": "YnX_Key",
+  "short_name": "YnX_Key",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a"
+}
